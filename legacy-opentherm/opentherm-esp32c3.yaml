@@ -1,0 +1,192 @@
+# ESPHome configuration — OpenTherm master on ESP32-C3
+# Board: opentherm-master (SuperMini shield)
+#
+# Wiring (J2 = SuperMini right row):
+#   J2.1  5V         <- +5V from J5 (panel supply)
+#   J2.2  GND
+#   J2.3  3V3        -> +3V3
+#   J2.4  GPIO4      -> out_pin  (OT_TX)   ESP drives the opto LED
+#   J2.5  GPIO3      -> in_pin   (OT_RX)   ESP reads the boiler
+#   J2.7  GPIO1      -> TX_LED (optional)
+#   J2.8  GPIO0      -> RX_LED (optional)
+#   J1.1  GPIO5      -> TEMP_DATA (DS18B20 data, pulled up by R8 4.7k to 3V3)
+#
+# 1-Wire temperature sensor (DS18B20) on J4:
+#   J4.1  3V3
+#   J4.2  DATA  -> GPIO5 (TEMP_DATA)
+#   J4.3  GND
+#
+# NOTE: The ESP32-C3 becomes the OpenTherm master (thermostat). An existing
+# wall thermostat must be disconnected. Set the boiler's heating mode to
+# OpenTherm (Viessmann Vitodens 050-W: parameter 14 = "OpenTherm").
+
+esphome:
+  name: opentherm-esp32c3
+  friendly_name: OpenTherm ESP32-C3
+
+esp32:
+  board: esp32-c3-devkitm-1
+  variant: esp32c3
+  framework:
+    type: esp-idf
+
+logger:
+  level: INFO
+
+api:
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "opentherm-esp32c3"
+    password: "ChangeMe123"
+
+captive_portal:
+
+# ---------------------------------------------------------------------------
+# OpenTherm master port
+# in_pin  = OT_RX (adapter output -> ESP input)
+# out_pin = OT_TX (ESP output -> adapter input)
+# ---------------------------------------------------------------------------
+opentherm:
+  in_pin: GPIO3
+  out_pin: GPIO4
+  sync_mode: true
+
+# Optional status LEDs (active high; drive from lambdas/automations if wanted)
+output:
+  - platform: gpio
+    id: tx_led
+    pin: GPIO1
+  - platform: gpio
+    id: rx_led
+    pin: GPIO0
+
+# ----------------------------- 1-Wire (J4) ---------------------------------
+# DS18B20 data line on GPIO5 (TEMP_DATA), 4.7k pull-up R8 to 3V3 on the board.
+# If you add more than one sensor, uncomment `address:` and give each its ROM
+# address (shown in the ESPHome log the first time the bus is scanned).
+one_wire:
+  - platform: gpio
+    pin: GPIO5
+
+# ----------------------------- Sensors -------------------------------------
+sensor:
+  - platform: dallas_temp
+    # address: 0x0000000000000000
+    name: "1-Wire temperature"
+    update_interval: 5s
+  - platform: opentherm
+    t_boiler:
+      name: "Boiler flow temperature"
+    t_ret:
+      name: "Return temperature"
+    t_dhw:
+      name: "DHW temperature"
+    rel_mod_level:
+      name: "Modulation"
+    ch_pressure:
+      name: "CH pressure"
+    t_outside:
+      name: "Outside temperature"
+  - platform: wifi_signal
+    name: "WiFi signal"
+    update_interval: 60s
+  - platform: uptime
+    name: "Uptime"
+
+binary_sensor:
+  - platform: opentherm
+    flame_on:
+      name: "Flame"
+    ch_active:
+      name: "CH active"
+    dhw_active:
+      name: "DHW active"
+    fault_indication:
+      name: "Fault"
+      entity_category: diagnostic
+    service_request:
+      name: "Service request"
+      entity_category: diagnostic
+
+# ----------------------------- Controls ------------------------------------
+switch:
+  - platform: opentherm
+    ch_enable:
+      name: "CH enabled"
+      restore_mode: RESTORE_DEFAULT_ON
+    dhw_enable:
+      name: "DHW enabled"
+      restore_mode: RESTORE_DEFAULT_ON
+
+number:
+  - platform: opentherm
+    t_set:
+      name: "CH setpoint"
+      min_value: 20
+      max_value: 80
+      step: 1
+    t_dhw_set:
+      name: "DHW setpoint"
+      min_value: 35
+      max_value: 65
+      step: 1
+
+# ---------------------------------------------------------------------------
+# OPTIONAL: full room thermostat using a Home Assistant temperature sensor and
+# ESPHome's PID climate. This replaces the `number: t_set` block above
+# (both write the same OpenTherm control setpoint), so remove/comment the
+# t_set number when enabling this.
+#
+# sensor:
+#   - platform: homeassistant
+#     id: room_temp
+#     entity_id: sensor.living_room_temperature
+#
+# output:
+#   - platform: opentherm
+#     t_set:
+#       id: ot_flow_setpoint
+#       min_value: 20
+#       max_value: 70
+#       zero_means_zero: true
+#
+# climate:
+#   - platform: pid
+#     name: "Room thermostat"
+#     heat_output: ot_flow_setpoint
+#     default_target_temperature: 20
+#     sensor: room_temp
+#     control_parameters:
+#       kp: 0.4
+#       ki: 0.004
+
+# ---------------------------------------------------------------------------
+# OPTIONAL: blink TX/RX LEDs. Add this to the opentherm: block above:
+#
+#   before_send:
+#     then:
+#       - script.execute: blink_tx
+#   before_process_response:
+#     then:
+#       - script.execute: blink_rx
+#
+# script:
+#   - id: blink_tx
+#     mode: restart
+#     then:
+#       - output.turn_on: tx_led
+#       - delay: 60ms
+#       - output.turn_off: tx_led
+#   - id: blink_rx
+#     mode: restart
+#     then:
+#       - output.turn_on: rx_led
+#       - delay: 60ms
+#       - output.turn_off: rx_led
+# ---------------------------------------------------------------------------

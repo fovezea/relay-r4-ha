@@ -1,0 +1,360 @@
+(session "relay-r4-ha"
+  (base_design "relay-r4-ha")
+  (placement
+    (resolution um 10)
+    (component "MountingHole:MountingHole_3.2mm"
+      (place MH2 17500 -270000 front 0)
+      (place MH4 497500 -270000 front 0)
+      (place MH1 17500 -30000 front 0)
+      (place MH3 497500 -30000 front 0)
+    )
+    (component "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+      (place R5 80000 -270000 front 0)
+      (place R3 270000 -235000 front 0)
+      (place R2 285000 -115000 front 0)
+      (place R1 275000 -60000 front 0)
+      (place R4 270000 -275000 front 0)
+    )
+    (component "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+      (place J5 -83275 -80450 front 90)
+    )
+    (component "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal"
+      (place J3 605000 -200000 front 90)
+      (place J4 -80000 -271600 front 90)
+    )
+    (component "Package_TO_SOT_SMD:SOT-23"
+      (place Q1 335000 -33000 front 0)
+    )
+    (component "LED_SMD:LED_0805_2012Metric"
+      (place LED2 325000 -275000 front 0)
+      (place LED1 320000 -240000 front 0)
+    )
+    (component "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical"
+      (place J1 23700 -226200 front 90)
+      (place J2 23700 -73800 front 90)
+    )
+    (component "Relay_THT:Relay_SPDT_SANYOU_SRD_Series_Form_C"
+      (place K1 355000 -150000 front 0)
+    )
+    (component "Diode_SMD:D_SOD-123"
+      (place D1 405000 -30000 front 0)
+    )
+  )
+  (was_is
+  )
+  (routes 
+    (resolution um 10)
+    (parser
+      (host_cad "KiCad's Pcbnew")
+      (host_version "10.0.6")
+    )
+    (library_out 
+      (padstack "Via[0-1]_600:300_um"
+        (shape
+          (circle F.Cu 6000 0 0)
+        )
+        (shape
+          (circle B.Cu 6000 0 0)
+        )
+        (attach off)
+      )
+    )
+    (network_out 
+      (net GND
+        (wire
+          (path F.Cu 2500
+            310625 -240000
+            301300 -249325
+          )
+        )
+        (via "Via[0-1]_600:300_um" 301300 -249325
+        )
+        (wire
+          (path F.Cu 2500
+            306258 -265633
+            315625 -275000
+          )
+        )
+        (via "Via[0-1]_600:300_um" 306258 -265633
+        )
+        (wire
+          (path F.Cu 2500
+            325625 -42500
+            316762 -33637
+          )
+        )
+        (wire
+          (path F.Cu 2500
+            309135 -101415
+            300500 -110050
+            300500 -115000
+          )
+        )
+        (via "Via[0-1]_600:300_um" 309135 -101415
+        )
+        (via "Via[0-1]_600:300_um" 316762 -33637
+        )
+      )
+      (net +5V
+        (wire
+          (path F.Cu 2500
+            388500 -30000
+            398610 -19890
+            426488 -19890
+            429981 -23383
+            429981 -59224
+            366562 -122643
+            355555 -122643
+          )
+        )
+        (wire
+          (path F.Cu 1874
+            355555 -122643
+            340213 -137985
+            337293 -137985
+          )
+        )
+        (wire
+          (path F.Cu 2500
+            337293 -137985
+            336017 -139261
+            336017 -172017
+            374500 -210500
+          )
+        )
+        (wire
+          (path B.Cu 2500
+            61800 -272617
+            61800 -124367
+            23700 -86267
+          )
+        )
+        (wire
+          (path B.Cu 2500
+            56149 -284120
+            61800 -278469
+            61800 -272617
+          )
+        )
+        (wire
+          (path B.Cu 2500
+            374500 -210500
+            312383 -272617
+            61800 -272617
+          )
+        )
+        (wire
+          (path B.Cu 2500
+            23700 -73800
+            23700 -86267
+          )
+        )
+        (wire
+          (path F.Cu 2500
+            23700 -73800
+            -76625 -73800
+            -83275 -80450
+          )
+        )
+        (wire
+          (path F.Cu 2500
+            56149 -284120
+            64500 -275769
+            64500 -270000
+          )
+        )
+        (via "Via[0-1]_600:300_um" 56149 -284120
+        )
+      )
+      (net "PANEL_LED_A"
+        (wire
+          (path F.Cu 2500
+            60017 -249810
+            75310 -249810
+            95500 -270000
+          )
+        )
+        (wire
+          (path F.Cu 1874
+            20512 -241260
+            29062 -249810
+            60017 -249810
+          )
+        )
+        (wire
+          (path F.Cu 2500
+            18950 -242822
+            20512 -241260
+          )
+        )
+        (wire
+          (path F.Cu 1874
+            -63048 -247548
+            14224 -247548
+            18950 -242822
+          )
+        )
+        (wire
+          (path F.Cu 2500
+            -80000 -271600
+            -63048 -254648
+            -63048 -247548
+          )
+        )
+      )
+      (net "RELAY_COM"
+        (wire
+          (path F.Cu 2500
+            355000 -150000
+            555000 -150000
+            605000 -200000
+          )
+        )
+      )
+      (net "RELAY_NO"
+        (wire
+          (path B.Cu 2500
+            496500 -210500
+            557800 -149200
+            605000 -149200
+          )
+        )
+      )
+      (net "RELAY_NC"
+        (wire
+          (path F.Cu 2500
+            497000 -90000
+            596600 -90000
+            605000 -98400
+          )
+        )
+      )
+      (net "LED1_DRV"
+        (wire
+          (path B.Cu 2500
+            176100 -73800
+            242268 -139968
+            242268 -235090
+          )
+        )
+        (wire
+          (path F.Cu 2500
+            242268 -235090
+            254410 -235090
+            254500 -235000
+          )
+        )
+        (via "Via[0-1]_600:300_um" 242268 -235090
+        )
+      )
+      (net "LED1_A"
+        (wire
+          (path F.Cu 2500
+            285500 -235000
+            291543 -228957
+            318332 -228957
+            329375 -240000
+          )
+        )
+      )
+      (net "Q1_B"
+        (wire
+          (path F.Cu 2500
+            325625 -23500
+            316424 -23500
+            290500 -49424
+            290500 -60000
+          )
+        )
+        (wire
+          (path F.Cu 2500
+            290500 -60000
+            290500 -94000
+            269500 -115000
+          )
+        )
+      )
+      (net "COIL_L"
+        (wire
+          (path F.Cu 2500
+            381438 -70062
+            344375 -33000
+          )
+        )
+        (wire
+          (path F.Cu 2500
+            374500 -90500
+            381438 -83562
+            381438 -70063
+            381438 -70062
+          )
+        )
+        (wire
+          (path F.Cu 2500
+            421500 -30000
+            381438 -70062
+          )
+        )
+        (wire
+          (path F.Cu 2500
+            -80000 -220800
+            9752 -131048
+            333952 -131048
+            374500 -90500
+          )
+        )
+      )
+      (net "LED2_A"
+        (wire
+          (path F.Cu 2500
+            334375 -275000
+            322937 -286438
+            296938 -286438
+            285500 -275000
+          )
+        )
+      )
+      (net RELAY
+        (wire
+          (path F.Cu 2500
+            189575 -47945
+            247445 -47945
+            259500 -60000
+          )
+        )
+        (wire
+          (path F.Cu 1874
+            102503 -61348
+            176172 -61348
+            189575 -47945
+          )
+        )
+        (wire
+          (path F.Cu 2500
+            99900 -73800
+            102503 -71197
+            102503 -61348
+          )
+        )
+      )
+      (net "LED2_DRV"
+        (wire
+          (path F.Cu 2500
+            257502 -259644
+            254500 -262646
+            254500 -275000
+          )
+        )
+        (via "Via[0-1]_600:300_um" 257502 -259644
+        )
+        (wire
+          (path B.Cu 2500
+            201500 -73800
+            257502 -129802
+            257502 -259644
+          )
+        )
+      )
+    )
+  )
+)

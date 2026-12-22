@@ -1,0 +1,102 @@
+{
+  "board": "C:\\SRC\\relay-R4-ha\\relay-r4-ha.kicad_pcb",
+  "timestamp": "2026-12-21T18:21:57",
+  "total_violations": 4,
+  "violation_counts": {
+    "lib_footprint_issues": 4
+  },
+  "severity_counts": {
+    "error": 0,
+    "warning": 4,
+    "info": 0
+  },
+  "category_counts": {
+    "violations": 4
+  },
+  "violations": [
+    {
+      "type": "lib_footprint_issues",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Footprint 'MountingHole_3.2mm' not found in library 'MountingHole'",
+      "location": {
+        "x": 1.75,
+        "y": 27.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Footprint MH2",
+          "uuid": "01a9e6fe-cfa9-4163-86fc-5e73f0a08bdb",
+          "pos": {
+            "x": 1.75,
+            "y": 27.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "lib_footprint_issues",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Footprint 'MountingHole_3.2mm' not found in library 'MountingHole'",
+      "location": {
+        "x": 49.75,
+        "y": 27.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Footprint MH4",
+          "uuid": "7197b5d9-4361-44e2-b395-43ed3b035723",
+          "pos": {
+            "x": 49.75,
+            "y": 27.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "lib_footprint_issues",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Footprint 'MountingHole_3.2mm' not found in library 'MountingHole'",
+      "location": {
+        "x": 1.75,
+        "y": 3.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Footprint MH1",
+          "uuid": "757426d5-513a-47c4-a92e-a76e26115b2e",
+          "pos": {
+            "x": 1.75,
+            "y": 3.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "lib_footprint_issues",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Footprint 'MountingHole_3.2mm' not found in library 'MountingHole'",
+      "location": {
+        "x": 49.75,
+        "y": 3.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Footprint MH3",
+          "uuid": "ff5a2444-ed3c-4ade-a0e3-c80a3ed88654",
+          "pos": {
+            "x": 49.75,
+            "y": 3.0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+﻿# --- local only: not part of the published design -------------------------
+# KiCad local UI state
+*.kicad_prl
+
+# auto-saved KiCad history and MCP backup snapshots
+.history/
+.mcp-backups/
+**/.history/
+**/.mcp-backups/
+
+# third-party reference material (manufacturer manuals, other people's designs)
+docs/
+ref/
+
+# Taobao scratch pages (keep only our own Y3 shopping-list files)
+taobao/*
+!taobao/relay-r4-ha-taobao-shopping-list.md
+!taobao/relay-r4-ha-taobao-bom.csv
+!taobao/relay-r4-ha-taobao-keywords.txt

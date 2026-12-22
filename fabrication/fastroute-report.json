@@ -1,0 +1,12 @@
+{
+  "fastroute": "0.2.0",
+  "input": "relay-r4-ha.dsn",
+  "time_s": {"load": 0.0023, "route": 0.1347, "total": 0.1392, "diagnose": null},
+  "stats": {"layers": 2, "components": 19, "nets": 24, "pins": 48, "connections": 25, "unrouted": 0, "unrouted_ignored_classes": 0, "violations": 0, "violations_unfixable": 0, "vias": 7, "vias_blind": 0, "vias_buried": 0, "traces": 36, "trace_length_mm": 324.575, "bends_90": 0, "bends_45": 39, "bends_other": 0, "router_score": 1000, "optimizer_score": 776.0417},
+  "unrouted": [
+
+  ],
+  "clearance_violations": [
+
+  ]
+}

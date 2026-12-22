@@ -1,0 +1,122 @@
+# ESPHome configuration — relay-R4-HA board (ESP32-C3 SuperMini)
+#
+# Board: relay-r4-ha.kicad_pcb
+#   switch  GPIO4 -> R1 1k -> Q1 BC817 -> relay K1 coil (5V)
+#   button  GPIO9 = the SuperMini's own BOOT button (pull-up, active low)
+#           no extra switch on the carrier board
+#   LED1    GPIO1 -> R3 1k -> GREEN LED      = relay ON (mirrors switch_1)
+#   LED2    GPIO0 -> R4 1k -> RED/AMBER LED  = status / pairing
+#               solid ON when WiFi is connected, blinks (~1 Hz) when not
+#   J4      panel LED: anode J4.1 (via R5 330R from +5V), cathode J4.2 (COIL_L)
+#           lights when the relay is ON — no code needed
+#
+# These are the SAME GPIOs as the ESPHome basic-R4 relay configuration:
+#   switch  GPIO4  (same as "switch_1" / Tomada)
+#   button  GPIO9  (same as "button_1")
+# So the Home Assistant side (entity names, automations) stays unchanged.
+#
+# Adapting the ESPHome basic-R4 configuration for this board:
+#   - use a normal esp32-c3 board definition (no board-specific manifest is needed)
+#   - add your own API encryption key (or remove the encryption: block)
+#   - LED1 / LED2 outputs + LED logic (new on this board)
+
+esphome:
+  name: releu-centrala-r4
+  friendly_name: releu centrala r4
+  on_boot:
+    # make LED1 show the relay state after the switch state is restored
+    priority: -100
+    then:
+      - if:
+          condition:
+            switch.is_on: switch_1
+          then:
+            - output.turn_on: led1
+          else:
+            - output.turn_off: led1
+
+esp32:
+  board: esp32-c3-devkitm-1
+  variant: esp32c3
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "releu-centrala-r4 Fallback"
+    password: "ChangeMe123"
+
+captive_portal:
+
+binary_sensor:
+  - platform: gpio
+    name: button_1
+    id: button_1
+    pin:
+      number: GPIO9
+      inverted: true
+      mode:
+        input: true
+        pullup: true
+    # press = toggle the relay locally (add this to your basic-R4 config to enable it)
+    on_press:
+      then:
+        - switch.toggle: switch_1
+
+output:
+  - platform: gpio
+    id: led1          # green LED, relay ON indicator
+    pin: GPIO1
+  - platform: gpio
+    id: led2          # red/amber LED, status / pairing
+    pin: GPIO0
+
+# internal light object, only used so the interval can light.toggle LED2
+light:
+  - platform: binary
+    id: led2_light
+    internal: true
+    output: led2
+    restore_mode: ALWAYS_OFF
+
+switch:
+  - platform: gpio
+    name: Tomada
+    id: switch_1
+    pin:
+      number: GPIO4
+    restore_mode: ALWAYS_OFF
+    # green LED1 mirrors the relay state
+    on_turn_on:
+      then:
+        - output.turn_on: led1
+    on_turn_off:
+      then:
+        - output.turn_off: led1
+
+# ---------------------------------------------------------------------------
+# LED2 (red/amber): status / pairing LED
+#   WiFi connected                 -> solid ON
+#   not connected (pairing / AP)   -> blinks ~1 Hz
+# ---------------------------------------------------------------------------
+interval:
+  - interval: 500ms
+    then:
+      - if:
+          condition:
+            wifi.connected:
+          then:
+            - output.turn_on: led2
+          else:
+            - light.toggle: led2_light
